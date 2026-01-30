@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATM Machine</title>
+
+<style>
+body{
+    background:#fdf7f7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial;
+}
+
+.box{
+    width:320px;
+    padding:20px;
+    border:2px solid black;
+    background:#cdc8c8;
+    display:none;
+}
+
+.box h2{
+    text-align:center;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    margin:6px 0;
+}
+
+input{
+    width:95%;
+    padding:7px;
+    margin:6px 0;
+}
+
+button{
+    padding:8px 15px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.center{
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="box" id="page1" style="display:block;">
+    <h2>YCCE ATM LOGIN</h2>
+    <hr>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="text" id="accno" placeholder="Enter Acc Number">
+    <input type="password" id="pin" placeholder="Enter PIN">
+
+    <div class="center">
+        <button onclick="verifyPin()">Proceed</button>
+    </div>
+</div>
+
+
+<div class="box" id="page2">
+    <h2>TRANSACTION</h2>
+    <hr>
+
+    <input type="number" id="mainBal" placeholder="Enter Main Balance">
+    <input type="number" id="withdraw" placeholder="Enter Withdrawl Amount">
+
+    <div class="center">
+        <button onclick="generateReceipt()">Print Receipt</button>
+    </div>
+</div>
+
+
+<div class="box" id="page3">
+    <h2 class="center">YCCE ATM</h2>
+    <hr>
+
+    <div class="row">
+        <span>Date:</span>
+        <span id="date"></span>
+    </div>
+
+    <div class="row">
+        <span>Time:</span>
+        <span id="time"></span>
+    </div>
+
+    <hr>
+
+    <div class="row">
+        <span>Name:</span>
+        <span id="rname"></span>
+    </div>
+
+    <div class="row">
+        <span>Account No:</span>
+        <span id="racc"></span>
+    </div>
+
+    <div class="row">
+        <span>Main Balance:</span>
+        <span id="rmain"></span>
+    </div>
+
+    <div class="row">
+        <span>Withdraw:</span>
+        <span id="rwith"></span>
+    </div>
+
+    <hr>
+
+    <div class="row">
+        <span>Balance:</span>
+        <span id="rbal"></span>
+    </div>
+
+    <hr>
+
+    <p class="center">Thank You!</p>
+
+    <div class="center">
+        <button onclick="window.print()">Print Receipt</button>
+    </div>
+</div>
+
+<script>
+const correctPin = "2402";
+let userName, accNo, mainBal, withdrawAmt;
+
+function verifyPin(){
+    userName = document.getElementById("name").value;
+    accNo = document.getElementById("accno").value;
+    const pin = document.getElementById("pin").value;
+
+    if(pin === correctPin){
+        page1.style.display = "none";
+        page2.style.display = "block";
+    }else{
+        alert(" Wrong PIN");
+    } 
+}
+
+function generateReceipt(){
+    mainBal = Number(document.getElementById("mainBal").value);
+    withdrawAmt = Number(document.getElementById("withdraw").value);
+
+    if(withdrawAmt > mainBal){
+        alert(" Insufficient Balance,put some money");
+        return;
+    }
+
+    const balance = mainBal - withdrawAmt;
+
+    const now = new Date();
+    document.getElementById("date").innerText = now.toLocaleDateString();
+    document.getElementById("time").innerText = now.toLocaleTimeString();
+
+    document.getElementById("rname").innerText = userName;
+    document.getElementById("racc").innerText = accNo;
+    document.getElementById("rmain").innerText = mainBal;
+    document.getElementById("rwith").innerText = withdrawAmt;
+    document.getElementById("rbal").innerText = balance;
+
+    page2.style.display = "none";
+    page3.style.display = "block";
+}
+</script>
+
+</body>
+</html>
